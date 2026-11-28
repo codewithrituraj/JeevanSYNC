@@ -1,4 +1,9 @@
 import prisma from '../../config/prisma.js';
+import {
+  getFallbackHospitals,
+  getFallbackDoctors,
+  getFallbackDoctorSlots,
+} from '../../utils/demoFallback.js';
 
 // Haversine formula to compute great-circle distance in kilometers
 const calculateDistanceKm = (lat1, lon1, lat2, lon2) => {
@@ -48,20 +53,26 @@ export const getNearbyHospitals = async ({ lat, lng, radiusKm = 50 }) => {
 };
 
 export const getAllHospitals = async (city = null) => {
-  return await prisma.hospital.findMany({
-    where: {
-      isVerified: true,
-      ...(city ? { city: { contains: city } } : {}),
-    },
-    include: {
-      doctors: {
-        where: { isActive: true },
-        include: { user: { select: { name: true, phone: true, email: true } } },
+  try {
+    const rows = await prisma.hospital.findMany({
+      where: {
+        isVerified: true,
+        ...(city ? { city: { contains: city, mode: 'insensitive' } } : {}),
       },
-      bedAvailability: true,
-    },
-    orderBy: { name: 'asc' },
-  });
+      include: {
+        doctors: {
+          where: { isActive: true },
+          include: { user: { select: { name: true, phone: true, email: true } } },
+        },
+        bedAvailability: true,
+      },
+      orderBy: { name: 'asc' },
+    });
+    if (rows.length > 0 || city) return rows;
+  } catch {
+    // Fallback when DB is unavailable (e.g. serverless demo)
+  }
+  return getFallbackHospitals(city);
 };
 
 export const getHospitalById = async (hospitalId) => {
@@ -83,42 +94,50 @@ export const getHospitalById = async (hospitalId) => {
 };
 
 export const searchDoctors = async ({ hospitalId, specialty, city }) => {
-  const where = {
-    isActive: true,
-    ...(specialty ? { specialty: { contains: specialty, mode: 'insensitive' } } : {}),
-    ...(hospitalId ? { hospitalId } : {}),
-    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
-  };
-
-  const doctors = await prisma.doctor.findMany({
-    where,
-    include: {
-      user: { select: { id: true, name: true, phone: true, email: true } },
-      hospital: { select: { id: true, name: true, city: true, address: true } },
-    },
-    orderBy: { experienceYears: 'desc' },
-  });
-
-  return doctors.map((doc) => {
-    const schedule = parseDbJson(doc.scheduleJson);
-    return {
-      ...doc,
-      rating: schedule?.rating || 4.6,
-      nextAvailableSlot: schedule?.nextAvailableSlot || null,
-      schedule,
+  try {
+    const where = {
+      isActive: true,
+      ...(specialty ? { specialty: { contains: specialty, mode: 'insensitive' } } : {}),
+      ...(hospitalId ? { hospitalId } : {}),
+      ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
     };
-  });
+
+    const doctors = await prisma.doctor.findMany({
+      where,
+      include: {
+        user: { select: { id: true, name: true, phone: true, email: true } },
+        hospital: { select: { id: true, name: true, city: true, address: true } },
+      },
+      orderBy: { experienceYears: 'desc' },
+    });
+
+    if (doctors.length > 0 || specialty || city || hospitalId) {
+      return doctors.map((doc) => {
+        const schedule = parseDbJson(doc.scheduleJson);
+        return {
+          ...doc,
+          rating: schedule?.rating || 4.6,
+          nextAvailableSlot: schedule?.nextAvailableSlot || null,
+          schedule,
+        };
+      });
+    }
+  } catch {
+    // Fallback when DB is unavailable
+  }
+  return getFallbackDoctors({ hospitalId, specialty, city });
 };
 
 export const getDoctorAvailableSlots = async (doctorId, dateString) => {
-  const doctor = await prisma.doctor.findUnique({
-    where: { id: doctorId },
-    include: { hospital: true, user: true },
-  });
+  try {
+    const doctor = await prisma.doctor.findUnique({
+      where: { id: doctorId },
+      include: { hospital: true, user: true },
+    });
 
-  if (!doctor) {
-    throw new Error('Doctor not found');
-  }
+    if (!doctor) {
+      return getFallbackDoctorSlots(doctorId, dateString);
+    }
 
   const schedule = parseDbJson(doctor.scheduleJson) || {
     monday: ['09:00', '10:00', '11:00', '14:00', '15:00'],
@@ -164,10 +183,13 @@ export const getDoctorAvailableSlots = async (doctorId, dateString) => {
     }));
   }
 
-  return daySlots.map((timeStr) => ({
-    time: timeStr,
-    available: !bookedHours.includes(timeStr),
-  }));
+    return daySlots.map((timeStr) => ({
+      time: timeStr,
+      available: !bookedHours.includes(timeStr),
+    }));
+  } catch {
+    return getFallbackDoctorSlots(doctorId, dateString);
+  }
 };
 
 export const bookAppointment = async ({ patientId, doctorId, hospitalId, slotTime, notes, source = 'WEB' }) => {

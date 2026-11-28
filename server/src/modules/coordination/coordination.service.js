@@ -1,4 +1,5 @@
 import prisma from '../../config/prisma.js';
+import { getFallbackBeds } from '../../utils/demoFallback.js';
 
 const calculateDistanceKm = (lat1, lon1, lat2, lon2) => {
   const R = 6371;
@@ -134,38 +135,45 @@ export const getAmbulanceById = async (id) => {
 
 // Bed Availability Services
 export const getBedAvailability = async ({ city, wardType } = {}) => {
-  const where = {
-    ...(wardType ? { wardType } : {}),
-    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
-  };
+  try {
+    const where = {
+      ...(wardType ? { wardType } : {}),
+      ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
+    };
 
-  const beds = await prisma.bedAvailability.findMany({
-    where,
-    include: {
-      hospital: {
-        select: {
-          id: true,
-          name: true,
-          city: true,
-          address: true,
-          contactPhone: true,
-          emergencyContact: true,
-          latitude: true,
-          longitude: true,
+    const beds = await prisma.bedAvailability.findMany({
+      where,
+      include: {
+        hospital: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            address: true,
+            contactPhone: true,
+            emergencyContact: true,
+            latitude: true,
+            longitude: true,
+          },
         },
       },
-    },
-    orderBy: [
-      { wardType: 'asc' },
-      { hospital: { name: 'asc' } },
-    ],
-  });
+      orderBy: [
+        { wardType: 'asc' },
+        { hospital: { name: 'asc' } },
+      ],
+    });
 
-  return beds.map((b) => ({
-    ...b,
-    availableBeds: Math.max(0, b.totalBeds - b.occupiedBeds),
-    occupancyRate: b.totalBeds > 0 ? Math.round((b.occupiedBeds / b.totalBeds) * 100) : 0,
-  }));
+    if (beds.length > 0 || city || wardType) {
+      return beds.map((b) => ({
+        ...b,
+        availableBeds: Math.max(0, b.totalBeds - b.occupiedBeds),
+        occupancyRate: b.totalBeds > 0 ? Math.round((b.occupiedBeds / b.totalBeds) * 100) : 0,
+      }));
+    }
+  } catch {
+    // Fallback when DB is unavailable
+  }
+  return getFallbackBeds({ city, wardType });
 };
 
 export const updateBedStock = async ({ hospitalId, wardType, totalBeds, occupiedBeds }) => {
