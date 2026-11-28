@@ -21,6 +21,7 @@ import referralRoutes from './modules/referral/referral.routes.js';
 import insuranceRoutes from './modules/insurance/insurance.routes.js';
 import monikaAiRoutes from './modules/monika-ai/monika-ai.routes.js';
 import whatsappRoutes from './modules/whatsapp/whatsapp.routes.js';
+import voiceRoutes from './modules/voice/voice.routes.js';
 
 const app = express();
 
@@ -90,6 +91,7 @@ app.use('/api/v1/referrals', referralRoutes);
 app.use('/api/v1/insurance', insuranceRoutes);
 app.use('/api/v1/monika-ai', monikaAiRoutes);
 app.use('/api/v1/whatsapp', whatsappRoutes);
+app.use('/api/v1/voice', voiceRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {

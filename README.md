@@ -9,6 +9,22 @@
 
 ---
 
+## Voice-First Healthcare Coordination (10 Indian Languages)
+
+JeevanSYNC includes a voice-first emergency & care layer powered by the browser Web Speech API (`SpeechRecognition` + `speechSynthesis`) and **MonikaCare AI**:
+- **10 Supported Languages:** Hindi (`hi-IN`), English (`en-IN`), Bengali (`bn-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), and Punjabi (`pa-IN`), including Hinglish and mixed speech.
+- **9-Step Voice Flow:** Huge pulsing mic button -> live transcript & confidence meter -> red-flag check first -> one missing detail at a time (GPS or landmark) -> nearest hospital ICU bed & ambulance ETA match -> voice/tap confirmation -> dispatch + mock WhatsApp/SMS family summary + `"If the condition worsens, call 112."`
+- **Live Dispatcher Screen (`/dispatcher`):** Hospital reception and ambulance dispatchers receive structured voice alerts in real time and can update ICU bed counts in 1 tap.
+- **Noise & Fallback Recovery:** Uses `echoCancellation`, `noiseSuppression`, and `autoGainControl`, retries up to 2 times on low confidence, and falls back to 4 large icon buttons + typed input. Includes a **Simulate noisy environment** toggle and **3 one-tap Demo Scenarios**.
+- **Environment Variable:** Set `GEMINI_API_KEY` (and `AI_PROVIDER=gemini`) in `.env` for live Gemini LLM understanding; if omitted, the intelligent multilingual rule-based fallback runs automatically.
+
+### Known Limits (Prototype)
+- Web Speech API (`SpeechRecognition`) works best in Chromium-based browsers (Chrome, Edge, Android Chrome); unsupported browsers automatically fall back to the 4 icon buttons and typed input.
+- Hospital ICU beds (8 hospitals), ambulances (6 units), blood stock, and doctors (10 doctors) use seeded mock data in the voice prototype; no real 112 calls, ambulance dispatches, or SMS/WhatsApp messages are sent.
+- No audio is stored; voice transcripts are processed in real time only.
+
+---
+
 ## 1. Architecture Diagram
 
 ```

@@ -136,7 +136,7 @@ export const getAmbulanceById = async (id) => {
 export const getBedAvailability = async ({ city, wardType } = {}) => {
   const where = {
     ...(wardType ? { wardType } : {}),
-    ...(city ? { hospital: { city: { contains: city } } } : {}),
+    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
   };
 
   const beds = await prisma.bedAvailability.findMany({

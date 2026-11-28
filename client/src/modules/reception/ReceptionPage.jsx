@@ -41,11 +41,14 @@ export const ReceptionPage = () => {
 
   useEffect(() => {
     loadHospitals();
-    loadDoctors();
     if (isAuthenticated) {
       loadMyAppointments();
     }
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    loadDoctors();
+  }, [selectedSpecialty]);
 
   const loadHospitals = async () => {
     try {
@@ -132,7 +135,17 @@ export const ReceptionPage = () => {
     }
   };
 
-  const specialties = ['Cardiology', 'Neurology', 'General Medicine', 'Orthopedics', 'Pediatrics'];
+  const specialties = [
+    'Cardiology',
+    'Neurology',
+    'Orthopedics',
+    'Pediatrics',
+    'Gynecology',
+    'General Medicine',
+    'Dermatology',
+    'ENT',
+    'Pulmonology',
+  ];
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -186,10 +199,7 @@ export const ReceptionPage = () => {
                   </label>
                   <select
                     value={selectedSpecialty}
-                    onChange={(e) => {
-                      setSelectedSpecialty(e.target.value);
-                      setTimeout(loadDoctors, 50);
-                    }}
+                    onChange={(e) => setSelectedSpecialty(e.target.value)}
                     className="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   >
                     <option value="">All Specialties</option>
@@ -265,7 +275,7 @@ export const ReceptionPage = () => {
 
                         <div className="text-xs text-slate-600 space-y-1 pt-1">
                           <p className="text-slate-500 font-medium">
-                            🎓 {doc.qualification} • {doc.experienceYears} yrs exp
+                            🎓 {doc.qualification} • {doc.experienceYears} yrs exp {doc.rating ? `• ★ ${doc.rating}` : ''}
                           </p>
                           <p className="flex items-center gap-1 text-slate-700 truncate">
                             <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
@@ -277,7 +287,7 @@ export const ReceptionPage = () => {
                       <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
                         <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
                           <Clock className="w-3 h-3" />
-                          <span>Slots available</span>
+                          <span>{doc.nextAvailableSlot ? `Next available: ${doc.nextAvailableSlot}` : 'Slots available'}</span>
                         </span>
                         <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
                           isSelected ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700'

@@ -1,0 +1,220 @@
+export const DEMO_HOSPITALS = [
+  {
+    id: 'demo-hosp-1',
+    shortName: 'Sanjeevani',
+    name: 'Sanjeevani Multispeciality Hospital',
+    address: 'Saket, Press Enclave Road',
+    city: 'New Delhi',
+    state: 'Delhi',
+    pincode: '110017',
+    latitude: 28.5284,
+    longitude: 77.2125,
+    contactPhone: '+91-00000-00101',
+    emergencyContact: '+91-00000-00201',
+    distanceKm: 2.4,
+    preAuthTime: '~2 hours',
+  },
+  {
+    id: 'demo-hosp-2',
+    shortName: 'Arogya',
+    name: 'Arogya Heart & Trauma Centre',
+    address: 'Dwarka Sector 12',
+    city: 'New Delhi',
+    state: 'Delhi',
+    pincode: '110075',
+    latitude: 28.5921,
+    longitude: 77.0460,
+    contactPhone: '+91-00000-00102',
+    emergencyContact: '+91-00000-00202',
+    distanceKm: 5.8,
+    preAuthTime: '~1.5 hours',
+  },
+  {
+    id: 'demo-hosp-3',
+    shortName: 'LifeBridge',
+    name: 'LifeBridge Super Speciality Hospital',
+    address: 'Sector 44, Institutional Area',
+    city: 'Gurugram',
+    state: 'Haryana',
+    pincode: '122002',
+    latitude: 28.4595,
+    longitude: 77.0725,
+    contactPhone: '+91-00000-00103',
+    emergencyContact: '+91-00000-00203',
+    distanceKm: 8.2,
+    preAuthTime: '~1 hour',
+  },
+  {
+    id: 'demo-hosp-4',
+    shortName: 'Nirmal Care',
+    name: 'Nirmal Care Hospital',
+    address: 'Sector 62, Electronic City',
+    city: 'Noida',
+    state: 'Uttar Pradesh',
+    pincode: '201301',
+    latitude: 28.6279,
+    longitude: 77.3649,
+    contactPhone: '+91-00000-00104',
+    emergencyContact: '+91-00000-00204',
+    distanceKm: 9.5,
+    preAuthTime: '~2 hours',
+  },
+  {
+    id: 'demo-hosp-5',
+    shortName: 'Shanti',
+    name: "Shanti Women & Children's Hospital",
+    address: 'Rohini Sector 9',
+    city: 'New Delhi',
+    state: 'Delhi',
+    pincode: '110085',
+    latitude: 28.7041,
+    longitude: 77.1025,
+    contactPhone: '+91-00000-00105',
+    emergencyContact: '+91-00000-00205',
+    distanceKm: 11.1,
+    preAuthTime: '~2.5 hours',
+  },
+  {
+    id: 'demo-hosp-6',
+    shortName: 'CityPulse',
+    name: 'CityPulse Hospital',
+    address: 'Indirapuram, Ahinsa Khand',
+    city: 'Ghaziabad',
+    state: 'Uttar Pradesh',
+    pincode: '201014',
+    latitude: 28.6415,
+    longitude: 77.3714,
+    contactPhone: '+91-00000-00106',
+    emergencyContact: '+91-00000-00206',
+    distanceKm: 10.4,
+    preAuthTime: '~3 hours',
+  },
+];
+
+export const DEMO_DOCTORS = [
+  { id: 'demo-doc-1', name: 'Dr. Rohit Malhotra', specialty: 'Cardiology', hospitalId: 'demo-hosp-2', experienceYears: 18, rating: 4.8, consultationFee: 1200, qualification: 'MD, DM (Cardiology)', phone: '9000000101', email: 'demo.rohit@jeevansync.demo' },
+  { id: 'demo-doc-2', name: 'Dr. Meera Iyer', specialty: 'Cardiology', hospitalId: 'demo-hosp-3', experienceYears: 12, rating: 4.7, consultationFee: 1000, qualification: 'MD, DNB (Cardiology)', phone: '9000000102', email: 'demo.meera@jeevansync.demo' },
+  { id: 'demo-doc-3', name: 'Dr. Sanjay Bhargava', specialty: 'Neurology', hospitalId: 'demo-hosp-3', experienceYears: 20, rating: 4.9, consultationFee: 1500, qualification: 'MD, DM (Neurology)', phone: '9000000103', email: 'demo.sanjay@jeevansync.demo' },
+  { id: 'demo-doc-4', name: 'Dr. Imran Qureshi', specialty: 'Orthopedics', hospitalId: 'demo-hosp-1', experienceYears: 15, rating: 4.6, consultationFee: 900, qualification: 'MS (Orthopedics)', phone: '9000000104', email: 'demo.imran@jeevansync.demo' },
+  { id: 'demo-doc-5', name: 'Dr. Kavita Rao', specialty: 'Orthopedics', hospitalId: 'demo-hosp-4', experienceYears: 10, rating: 4.5, consultationFee: 800, qualification: 'MS, DNB (Ortho)', phone: '9000000105', email: 'demo.kavita@jeevansync.demo' },
+  { id: 'demo-doc-6', name: 'Dr. Neha Kapoor', specialty: 'Pediatrics', hospitalId: 'demo-hosp-5', experienceYears: 9, rating: 4.8, consultationFee: 700, qualification: 'MD (Pediatrics)', phone: '9000000106', email: 'demo.neha@jeevansync.demo' },
+  { id: 'demo-doc-7', name: 'Dr. Arvind Nair', specialty: 'Pediatrics', hospitalId: 'demo-hosp-6', experienceYears: 14, rating: 4.6, consultationFee: 600, qualification: 'MD, DCH (Pediatrics)', phone: '9000000107', email: 'demo.arvind@jeevansync.demo' },
+  { id: 'demo-doc-8', name: 'Dr. Sunita Deshmukh', specialty: 'Gynecology', hospitalId: 'demo-hosp-5', experienceYears: 22, rating: 4.9, consultationFee: 1100, qualification: 'MD, DGO (OBG)', phone: '9000000108', email: 'demo.sunita@jeevansync.demo' },
+  { id: 'demo-doc-9', name: 'Dr. Amit Verma', specialty: 'General Medicine', hospitalId: 'demo-hosp-1', experienceYears: 11, rating: 4.5, consultationFee: 500, qualification: 'MD (Internal Medicine)', phone: '9000000109', email: 'demo.amit@jeevansync.demo' },
+  { id: 'demo-doc-10', name: 'Dr. Farah Siddiqui', specialty: 'General Medicine', hospitalId: 'demo-hosp-4', experienceYears: 8, rating: 4.4, consultationFee: 450, qualification: 'MBBS, MD (Medicine)', phone: '9000000110', email: 'demo.farah@jeevansync.demo' },
+  { id: 'demo-doc-11', name: 'Dr. Pradeep Joshi', specialty: 'General Medicine', hospitalId: 'demo-hosp-6', experienceYears: 16, rating: 4.6, consultationFee: 550, qualification: 'MD (General Medicine)', phone: '9000000111', email: 'demo.pradeep@jeevansync.demo' },
+  { id: 'demo-doc-12', name: 'Dr. Ananya Sen', specialty: 'Dermatology', hospitalId: 'demo-hosp-1', experienceYears: 7, rating: 4.5, consultationFee: 800, qualification: 'MD (Dermatology)', phone: '9000000112', email: 'demo.ananya@jeevansync.demo' },
+  { id: 'demo-doc-13', name: 'Dr. Vikash Chauhan', specialty: 'ENT', hospitalId: 'demo-hosp-3', experienceYears: 13, rating: 4.5, consultationFee: 750, qualification: 'MS (ENT)', phone: '9000000113', email: 'demo.vikash@jeevansync.demo' },
+  { id: 'demo-doc-14', name: 'Dr. Lakshmi Menon', specialty: 'Pulmonology', hospitalId: 'demo-hosp-2', experienceYears: 17, rating: 4.7, consultationFee: 1000, qualification: 'MD, DM (Pulmonology)', phone: '9000000114', email: 'demo.lakshmi@jeevansync.demo' },
+];
+
+export const DEMO_BEDS = [
+  // H1
+  { hospitalId: 'demo-hosp-1', wardType: 'ICU', totalBeds: 20, occupiedBeds: 16 },
+  { hospitalId: 'demo-hosp-1', wardType: 'HDU', totalBeds: 12, occupiedBeds: 8 },
+  { hospitalId: 'demo-hosp-1', wardType: 'EMERGENCY', totalBeds: 15, occupiedBeds: 11 },
+  { hospitalId: 'demo-hosp-1', wardType: 'GENERAL', totalBeds: 120, occupiedBeds: 84 },
+  { hospitalId: 'demo-hosp-1', wardType: 'NICU', totalBeds: 10, occupiedBeds: 6 },
+  { hospitalId: 'demo-hosp-1', wardType: 'PEDIATRIC', totalBeds: 25, occupiedBeds: 15 },
+  // H2
+  { hospitalId: 'demo-hosp-2', wardType: 'ICU', totalBeds: 30, occupiedBeds: 28 },
+  { hospitalId: 'demo-hosp-2', wardType: 'HDU', totalBeds: 16, occupiedBeds: 12 },
+  { hospitalId: 'demo-hosp-2', wardType: 'EMERGENCY', totalBeds: 20, occupiedBeds: 19 },
+  { hospitalId: 'demo-hosp-2', wardType: 'GENERAL', totalBeds: 100, occupiedBeds: 70 },
+  { hospitalId: 'demo-hosp-2', wardType: 'NICU', totalBeds: 8, occupiedBeds: 5 },
+  { hospitalId: 'demo-hosp-2', wardType: 'PEDIATRIC', totalBeds: 15, occupiedBeds: 9 },
+  // H3
+  { hospitalId: 'demo-hosp-3', wardType: 'ICU', totalBeds: 40, occupiedBeds: 34 },
+  { hospitalId: 'demo-hosp-3', wardType: 'HDU', totalBeds: 20, occupiedBeds: 14 },
+  { hospitalId: 'demo-hosp-3', wardType: 'EMERGENCY', totalBeds: 25, occupiedBeds: 18 },
+  { hospitalId: 'demo-hosp-3', wardType: 'GENERAL', totalBeds: 150, occupiedBeds: 110 },
+  { hospitalId: 'demo-hosp-3', wardType: 'NICU', totalBeds: 14, occupiedBeds: 11 },
+  { hospitalId: 'demo-hosp-3', wardType: 'PEDIATRIC', totalBeds: 30, occupiedBeds: 20 },
+  // H4
+  { hospitalId: 'demo-hosp-4', wardType: 'ICU', totalBeds: 18, occupiedBeds: 12 },
+  { hospitalId: 'demo-hosp-4', wardType: 'HDU', totalBeds: 10, occupiedBeds: 6 },
+  { hospitalId: 'demo-hosp-4', wardType: 'EMERGENCY', totalBeds: 12, occupiedBeds: 7 },
+  { hospitalId: 'demo-hosp-4', wardType: 'GENERAL', totalBeds: 90, occupiedBeds: 55 },
+  { hospitalId: 'demo-hosp-4', wardType: 'NICU', totalBeds: 8, occupiedBeds: 4 },
+  { hospitalId: 'demo-hosp-4', wardType: 'PEDIATRIC', totalBeds: 20, occupiedBeds: 10 },
+  // H5
+  { hospitalId: 'demo-hosp-5', wardType: 'ICU', totalBeds: 12, occupiedBeds: 9 },
+  { hospitalId: 'demo-hosp-5', wardType: 'HDU', totalBeds: 8, occupiedBeds: 5 },
+  { hospitalId: 'demo-hosp-5', wardType: 'EMERGENCY', totalBeds: 6, occupiedBeds: 3 },
+  { hospitalId: 'demo-hosp-5', wardType: 'GENERAL', totalBeds: 70, occupiedBeds: 40 },
+  { hospitalId: 'demo-hosp-5', wardType: 'NICU', totalBeds: 20, occupiedBeds: 18 },
+  { hospitalId: 'demo-hosp-5', wardType: 'PEDIATRIC', totalBeds: 40, occupiedBeds: 31 },
+  // H6
+  { hospitalId: 'demo-hosp-6', wardType: 'ICU', totalBeds: 15, occupiedBeds: 15 },
+  { hospitalId: 'demo-hosp-6', wardType: 'HDU', totalBeds: 10, occupiedBeds: 9 },
+  { hospitalId: 'demo-hosp-6', wardType: 'EMERGENCY', totalBeds: 10, occupiedBeds: 6 },
+  { hospitalId: 'demo-hosp-6', wardType: 'GENERAL', totalBeds: 80, occupiedBeds: 62 },
+  { hospitalId: 'demo-hosp-6', wardType: 'NICU', totalBeds: 6, occupiedBeds: 3 },
+  { hospitalId: 'demo-hosp-6', wardType: 'PEDIATRIC', totalBeds: 18, occupiedBeds: 11 },
+];
+
+export const BLOOD_GROUP_KEYS = ['A_POS', 'A_NEG', 'B_POS', 'B_NEG', 'AB_POS', 'AB_NEG', 'O_POS', 'O_NEG'];
+
+export const DEMO_BLOOD_BY_HOSPITAL = {
+  'demo-hosp-1': [18, 3, 22, 2, 6, 1, 30, 4],
+  'demo-hosp-2': [12, 0, 15, 3, 4, 2, 25, 1],
+  'demo-hosp-3': [25, 5, 28, 4, 9, 2, 40, 6],
+  'demo-hosp-4': [14, 2, 10, 0, 3, 1, 20, 2],
+  'demo-hosp-5': [9, 1, 12, 2, 5, 0, 17, 3],
+  'demo-hosp-6': [6, 0, 8, 1, 2, 0, 11, 0],
+};
+
+export const DEMO_LAB_TESTS = [
+  // Complete Blood Count
+  { id: 'demo-lab-1', testName: 'Complete Blood Count', category: 'Hematology', sampleType: 'Blood', hospitalId: 'demo-hosp-1', price: 350, turnaroundHours: 6, rating: 4.5, homeCollection: true },
+  { id: 'demo-lab-2', testName: 'Complete Blood Count', category: 'Hematology', sampleType: 'Blood', hospitalId: 'demo-hosp-3', price: 450, turnaroundHours: 4, rating: 4.7, homeCollection: true },
+  { id: 'demo-lab-3', testName: 'Complete Blood Count', category: 'Hematology', sampleType: 'Blood', hospitalId: 'demo-hosp-4', price: 299, turnaroundHours: 8, rating: 4.3, homeCollection: true },
+  // Lipid Profile
+  { id: 'demo-lab-4', testName: 'Lipid Profile', category: 'Biochemistry', sampleType: 'Blood (fasting)', hospitalId: 'demo-hosp-1', price: 600, turnaroundHours: 8, rating: 4.6, homeCollection: true },
+  { id: 'demo-lab-5', testName: 'Lipid Profile', category: 'Biochemistry', sampleType: 'Blood (fasting)', hospitalId: 'demo-hosp-3', price: 750, turnaroundHours: 6, rating: 4.7, homeCollection: true },
+  { id: 'demo-lab-6', testName: 'Lipid Profile', category: 'Biochemistry', sampleType: 'Blood (fasting)', hospitalId: 'demo-hosp-6', price: 520, turnaroundHours: 10, rating: 4.2, homeCollection: false },
+  // HbA1c
+  { id: 'demo-lab-7', testName: 'HbA1c', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-1', price: 500, turnaroundHours: 6, rating: 4.6, homeCollection: true },
+  { id: 'demo-lab-8', testName: 'HbA1c', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-4', price: 420, turnaroundHours: 12, rating: 4.4, homeCollection: true },
+  { id: 'demo-lab-9', testName: 'HbA1c', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-5', price: 550, turnaroundHours: 5, rating: 4.5, homeCollection: false },
+  // Thyroid Profile (TSH)
+  { id: 'demo-lab-10', testName: 'Thyroid Profile (TSH)', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-2', price: 380, turnaroundHours: 6, rating: 4.5, homeCollection: false },
+  { id: 'demo-lab-11', testName: 'Thyroid Profile (TSH)', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-3', price: 450, turnaroundHours: 4, rating: 4.7, homeCollection: true },
+  { id: 'demo-lab-12', testName: 'Thyroid Profile (TSH)', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-6', price: 320, turnaroundHours: 10, rating: 4.3, homeCollection: false },
+  // Vitamin D
+  { id: 'demo-lab-13', testName: 'Vitamin D', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-1', price: 950, turnaroundHours: 24, rating: 4.5, homeCollection: true },
+  { id: 'demo-lab-14', testName: 'Vitamin D', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-3', price: 1100, turnaroundHours: 12, rating: 4.6, homeCollection: true },
+  { id: 'demo-lab-15', testName: 'Vitamin D', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-4', price: 800, turnaroundHours: 24, rating: 4.4, homeCollection: true },
+  // Liver Function Test
+  { id: 'demo-lab-16', testName: 'Liver Function Test', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-2', price: 700, turnaroundHours: 8, rating: 4.5, homeCollection: false },
+  { id: 'demo-lab-17', testName: 'Liver Function Test', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-5', price: 650, turnaroundHours: 10, rating: 4.4, homeCollection: false },
+  { id: 'demo-lab-18', testName: 'Liver Function Test', category: 'Biochemistry', sampleType: 'Blood', hospitalId: 'demo-hosp-6', price: 560, turnaroundHours: 12, rating: 4.2, homeCollection: false },
+  // Chest X-Ray
+  { id: 'demo-lab-19', testName: 'Chest X-Ray', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-1', price: 400, turnaroundHours: 1, rating: 4.6, homeCollection: false },
+  { id: 'demo-lab-20', testName: 'Chest X-Ray', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-4', price: 300, turnaroundHours: 2, rating: 4.3, homeCollection: false },
+  { id: 'demo-lab-21', testName: 'Chest X-Ray', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-3', price: 550, turnaroundHours: 0, rating: 4.7, homeCollection: false }, // 0 => 30 min
+  // MRI Brain
+  { id: 'demo-lab-22', testName: 'MRI Brain', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-3', price: 7500, turnaroundHours: 24, rating: 4.7, homeCollection: false },
+  { id: 'demo-lab-23', testName: 'MRI Brain', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-2', price: 6800, turnaroundHours: 36, rating: 4.5, homeCollection: false },
+  { id: 'demo-lab-24', testName: 'MRI Brain', category: 'Imaging', sampleType: 'None', hospitalId: 'demo-hosp-1', price: 6200, turnaroundHours: 48, rating: 4.4, homeCollection: false },
+];
+
+export const DEMO_INSURERS = [
+  { id: 'demo-ins-1', name: 'Star Health', code: 'STAR', contactPhone: '+91-00000-00301', claimPortalUrl: 'https://demo.jeevansync.org/claims/star' },
+  { id: 'demo-ins-2', name: 'HDFC ERGO', code: 'HDFC', contactPhone: '+91-00000-00302', claimPortalUrl: 'https://demo.jeevansync.org/claims/hdfc' },
+  { id: 'demo-ins-3', name: 'ICICI Lombard', code: 'ICICI', contactPhone: '+91-00000-00303', claimPortalUrl: 'https://demo.jeevansync.org/claims/icici' },
+  { id: 'demo-ins-4', name: 'Niva Bupa', code: 'NIVA', contactPhone: '+91-00000-00304', claimPortalUrl: 'https://demo.jeevansync.org/claims/niva' },
+  { id: 'demo-ins-5', name: 'Care Health', code: 'CARE', contactPhone: '+91-00000-00305', claimPortalUrl: 'https://demo.jeevansync.org/claims/care' },
+  { id: 'demo-ins-6', name: 'Bajaj Allianz', code: 'BAJAJ', contactPhone: '+91-00000-00306', claimPortalUrl: 'https://demo.jeevansync.org/claims/bajaj' },
+  { id: 'demo-ins-7', name: 'Ayushman Bharat (PM-JAY)', code: 'PMJAY', contactPhone: '+91-00000-00307', claimPortalUrl: 'https://demo.jeevansync.org/claims/pmjay' },
+  { id: 'demo-ins-8', name: 'CGHS', code: 'CGHS', contactPhone: '+91-00000-00308', claimPortalUrl: 'https://demo.jeevansync.org/claims/cghs' },
+];
+
+export const DEMO_INSURANCE_LINKS = {
+  'demo-hosp-1': ['demo-ins-1', 'demo-ins-2', 'demo-ins-3', 'demo-ins-4', 'demo-ins-5', 'demo-ins-6', 'demo-ins-8'],
+  'demo-hosp-2': ['demo-ins-1', 'demo-ins-2', 'demo-ins-3', 'demo-ins-7', 'demo-ins-8'],
+  'demo-hosp-3': ['demo-ins-1', 'demo-ins-2', 'demo-ins-3', 'demo-ins-4', 'demo-ins-5', 'demo-ins-6', 'demo-ins-7', 'demo-ins-8'],
+  'demo-hosp-4': ['demo-ins-1', 'demo-ins-5', 'demo-ins-4', 'demo-ins-6', 'demo-ins-7'],
+  'demo-hosp-5': ['demo-ins-1', 'demo-ins-2', 'demo-ins-5', 'demo-ins-7'],
+  'demo-hosp-6': ['demo-ins-1', 'demo-ins-3', 'demo-ins-6', 'demo-ins-7'],
+};

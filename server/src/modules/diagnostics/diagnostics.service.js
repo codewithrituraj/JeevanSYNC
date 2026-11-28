@@ -9,10 +9,10 @@ export const searchDiagnosticTests = async ({
 }) => {
   const where = {
     available: true,
-    ...(query ? { testName: { contains: query } } : {}),
+    ...(query ? { testName: { contains: query, mode: 'insensitive' } } : {}),
     ...(category ? { category: { equals: category } } : {}),
     ...(maxPrice ? { price: { lte: maxPrice } } : {}),
-    ...(city ? { hospital: { city: { contains: city } } } : {}),
+    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
   };
 
   let orderBy = { price: 'asc' };

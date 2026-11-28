@@ -10,6 +10,45 @@ export const InsurancePage = () => {
   const [isCashlessOnly, setIsCashlessOnly] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
+  const [selectedInsurerId, setSelectedInsurerId] = useState('');
+  const [selectedHospitalId, setSelectedHospitalId] = useState('');
+  const [policyNumber, setPolicyNumber] = useState('DEMO-88421');
+  const [policyCheckResult, setPolicyCheckResult] = useState(null);
+
+  const uniqueHospitals = uniqueById(
+    coverageList.map((c) => c.hospital).filter(Boolean)
+  );
+
+  const handleCheckPolicy = (e) => {
+    e.preventDefault();
+    const policy = policyNumber.trim().toUpperCase();
+    if (!policy.startsWith('DEMO-')) {
+      setPolicyCheckResult({
+        status: 'not_found',
+        message: 'Policy not found (demo). Use a policy starting with DEMO- to test.',
+      });
+      return;
+    }
+
+    const match = coverageList.find(
+      (c) =>
+        (!selectedInsurerId || c.insuranceProviderId === selectedInsurerId) &&
+        (!selectedHospitalId || c.hospitalId === selectedHospitalId) &&
+        c.isCashless
+    );
+
+    if (match) {
+      setPolicyCheckResult({
+        status: 'covered',
+        message: `Cashless available • Covered up to ₹5,00,000 • ${match.coverageDetails || 'Pre-auth ~2 hours'}`,
+      });
+    } else {
+      setPolicyCheckResult({
+        status: 'not_covered',
+        message: 'Not covered at this hospital for the selected insurer.',
+      });
+    }
+  };
 
   useEffect(() => {
     loadProviders();
@@ -73,6 +112,57 @@ export const InsurancePage = () => {
             )}
           </div>
         ))}
+      </div>
+
+      {/* Check My Coverage Demo */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h2 className="text-base font-bold text-slate-900">Check My Coverage (Demo)</h2>
+        <form onSubmit={handleCheckPolicy} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <select
+            value={selectedInsurerId}
+            onChange={(e) => setSelectedInsurerId(e.target.value)}
+            className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5"
+          >
+            <option value="">Select Insurer</option>
+            {providers.map((p) => (
+              <option key={p.id} value={p.id}>{p.name}</option>
+            ))}
+          </select>
+          <select
+            value={selectedHospitalId}
+            onChange={(e) => setSelectedHospitalId(e.target.value)}
+            className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5"
+          >
+            <option value="">Select Hospital</option>
+            {uniqueHospitals.map((h) => (
+              <option key={h.id} value={h.id}>{h.name}</option>
+            ))}
+          </select>
+          <input
+            type="text"
+            value={policyNumber}
+            onChange={(e) => setPolicyNumber(e.target.value)}
+            placeholder="Policy No. (e.g. DEMO-88421)"
+            className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5"
+          />
+          <button
+            type="submit"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl"
+          >
+            Check Coverage
+          </button>
+        </form>
+        {policyCheckResult && (
+          <div
+            className={`text-xs font-bold px-4 py-2.5 rounded-xl border ${
+              policyCheckResult.status === 'covered'
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : 'bg-amber-50 text-amber-900 border-amber-200'
+            }`}
+          >
+            {policyCheckResult.message}
+          </div>
+        )}
       </div>
 
       {/* Hospital Coverage Network */}

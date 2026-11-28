@@ -34,6 +34,7 @@ export const Navbar = ({ onOpenAmbulanceModal }) => {
     { name: 'Blood', path: '/bloodbank', icon: Droplet },
     { name: 'Labs', path: '/diagnostics', icon: HeartPulse },
     { name: 'Insurance', path: '/insurance', icon: Shield },
+    { name: 'Dispatcher', path: '/dispatcher', icon: Ambulance },
   ];
 
   return (

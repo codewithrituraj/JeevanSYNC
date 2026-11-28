@@ -4,7 +4,7 @@ export const getBloodAvailability = async ({ bloodGroup, city, minUnits = 0 }) =
   const where = {
     unitsAvailable: { gte: minUnits },
     ...(bloodGroup ? { bloodGroup } : {}),
-    ...(city ? { hospital: { city: { contains: city } } } : {}),
+    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
   };
 
   return await prisma.bloodInventory.findMany({

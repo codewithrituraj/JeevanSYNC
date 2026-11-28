@@ -85,9 +85,9 @@ export const getHospitalById = async (hospitalId) => {
 export const searchDoctors = async ({ hospitalId, specialty, city }) => {
   const where = {
     isActive: true,
-    ...(specialty ? { specialty: { contains: specialty } } : {}),
+    ...(specialty ? { specialty: { contains: specialty, mode: 'insensitive' } } : {}),
     ...(hospitalId ? { hospitalId } : {}),
-    ...(city ? { hospital: { city: { contains: city } } } : {}),
+    ...(city ? { hospital: { city: { contains: city, mode: 'insensitive' } } } : {}),
   };
 
   const doctors = await prisma.doctor.findMany({
@@ -96,12 +96,18 @@ export const searchDoctors = async ({ hospitalId, specialty, city }) => {
       user: { select: { id: true, name: true, phone: true, email: true } },
       hospital: { select: { id: true, name: true, city: true, address: true } },
     },
+    orderBy: { experienceYears: 'desc' },
   });
 
-  return doctors.map((doc) => ({
-    ...doc,
-    schedule: parseDbJson(doc.scheduleJson),
-  }));
+  return doctors.map((doc) => {
+    const schedule = parseDbJson(doc.scheduleJson);
+    return {
+      ...doc,
+      rating: schedule?.rating || 4.6,
+      nextAvailableSlot: schedule?.nextAvailableSlot || null,
+      schedule,
+    };
+  });
 };
 
 export const getDoctorAvailableSlots = async (doctorId, dateString) => {
@@ -149,6 +155,14 @@ export const getDoctorAvailableSlots = async (doctorId, dateString) => {
     const d = new Date(b.slotTime);
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   });
+
+  const seededDateSlots = schedule.slotsByDate?.[dateString];
+  if (Array.isArray(seededDateSlots) && seededDateSlots.length > 0) {
+    return seededDateSlots.map((s) => ({
+      time: s.time,
+      available: !s.booked && !bookedHours.includes(s.time),
+    }));
+  }
 
   return daySlots.map((timeStr) => ({
     time: timeStr,

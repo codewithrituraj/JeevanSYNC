@@ -19,6 +19,7 @@ import { PatientHistoryPage } from './modules/patient-history/PatientHistoryPage
 import { RemindersPage } from './modules/reminders/RemindersPage';
 import { LoginPage } from './modules/auth/LoginPage';
 import { RegisterPage } from './modules/auth/RegisterPage';
+import { DispatcherPage } from './modules/dispatcher/DispatcherPage';
 
 export default function App() {
   const [isAmbulanceModalOpen, setIsAmbulanceModalOpen] = useState(false);
@@ -75,6 +76,7 @@ export default function App() {
               <Route path="/reminders" element={<RemindersPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route path="/dispatcher" element={<DispatcherPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
@@ -100,7 +102,7 @@ export default function App() {
             🚑 Ambulance
           </button>
           <footer className="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-[11px] text-slate-500">
-            JeevanSYNC coordinates care; it is not a substitute for emergency services. Call 112 for immediate danger.
+            JeevanSYNC coordinates care; it is not a substitute for emergency services. Call 112 for immediate danger. • Demo data shown for hospitals, doctors, beds, blood, labs & insurance.
           </footer>
         </div>
       </BrowserRouter>

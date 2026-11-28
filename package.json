@@ -7,11 +7,13 @@
     "client"
   ],
   "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",
     "build:client": "cd client && npm run build",
     "build": "npm run prisma:generate --workspace server && npm run build:client",
     "prisma:generate": "cd server && npx prisma generate",
+    "seed": "node server/prisma/seed-demo.js",
     "start": "cd server && npm start"
   }
 }

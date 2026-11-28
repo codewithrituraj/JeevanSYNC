@@ -162,8 +162,8 @@ export const BloodBankPage = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {bloodList.map((item) => {
-            const isLow = item.unitsAvailable < 5;
-            const isMedium = item.unitsAvailable >= 5 && item.unitsAvailable < 15;
+            const isOut = item.unitsAvailable === 0;
+            const isLow = item.unitsAvailable > 0 && item.unitsAvailable <= 4;
 
             return (
               <div
@@ -189,7 +189,7 @@ export const BloodBankPage = () => {
                     <div className="text-right">
                       <span
                         className={`text-lg font-black block ${
-                          isLow ? 'text-red-600' : isMedium ? 'text-amber-600' : 'text-emerald-600'
+                          isOut ? 'text-red-600' : isLow ? 'text-amber-600' : 'text-emerald-600'
                         }`}
                       >
                         {formatNumber(item.unitsAvailable)}
@@ -209,7 +209,7 @@ export const BloodBankPage = () => {
                       <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
                       <span>{hospitalLabel({ name: item.hospital?.address, city: item.hospital?.city })}</span>
                     </p>
-                    <div className="pt-1"><StatusChip tone={isLow ? 'danger' : isMedium ? 'warning' : 'success'}>{isLow ? 'Low stock' : isMedium ? 'Limited stock' : 'Available'}</StatusChip> <span className="text-[11px] text-slate-400 ml-1">{formatRelativeTime(item.updatedAt)}</span></div>
+                    <div className="pt-1"><StatusChip tone={isOut ? 'danger' : isLow ? 'warning' : 'success'}>{isOut ? 'Out of stock' : isLow ? 'Low stock' : 'Available'}</StatusChip> <span className="text-[11px] text-slate-400 ml-1">{formatRelativeTime(item.updatedAt)}</span></div>
                   </div>
                 </div>
 

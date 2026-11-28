@@ -22,6 +22,7 @@ import {
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { cleanRecords, normalizeBed, normalizeBlood, normalizeHospital, formatNumber, formatRelativeTime, joinParts } from '../../utils/data';
+import { VoiceEmergencyAssistant } from '../../components/voice/VoiceEmergencyAssistant';
 
 export const HomePage = ({ onOpenAmbulanceModal }) => {
   const { user } = useAuth();
@@ -71,6 +72,9 @@ export const HomePage = ({ onOpenAmbulanceModal }) => {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
+      {/* Voice-First Healthcare Coordination Hero */}
+      <VoiceEmergencyAssistant onOpenAmbulanceModal={onOpenAmbulanceModal} />
+
       {/* Hero / Emergency Dispatch Action Card */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-rose-700 to-red-800 text-white p-5 sm:p-8 shadow-xl shadow-red-600/20">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">

@@ -113,7 +113,14 @@ export const DiagnosticsPage = () => {
         errorMessage ? <ErrorState message={errorMessage} onRetry={loadTests} /> : <EmptyState title="No diagnostic tests found" description="Try a different test name or category." />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {tests.map((test) => (
+          {tests.map((test) => {
+            const sameTest = tests.filter((t) => t.testName === test.testName);
+            const minPrice = Math.min(...sameTest.map((t) => t.price ?? Infinity));
+            const minTurnaround = Math.min(...sameTest.map((t) => t.turnaroundHours ?? Infinity));
+            const isLowestPrice = sameTest.length > 1 && test.price === minPrice;
+            const isFastest = sameTest.length > 1 && test.turnaroundHours === minTurnaround;
+
+            return (
             <div
               key={test.id}
               className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-purple-300 transition-all flex flex-col justify-between"
@@ -121,9 +128,21 @@ export const DiagnosticsPage = () => {
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">
-                      {test.category}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">
+                        {test.category}
+                      </span>
+                      {isLowestPrice && (
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                          Lowest price
+                        </span>
+                      )}
+                      {isFastest && (
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
+                          Fastest
+                        </span>
+                      )}
+                    </div>
                     <h3 className="text-base font-bold text-slate-900 mt-1 leading-tight">
                       {test.testName}
                     </h3>
@@ -134,7 +153,7 @@ export const DiagnosticsPage = () => {
                       {formatCurrency(test.price)}
                     </span>
                     <span className="text-[10px] text-emerald-600 font-semibold">
-                      Best Price Guaranteed
+                      {isLowestPrice ? 'Lowest Price' : 'Verified Lab'}
                     </span>
                   </div>
                 </div>
@@ -142,7 +161,7 @@ export const DiagnosticsPage = () => {
                 <div className="text-xs text-slate-600 space-y-1 pt-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                   <p className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Turnaround Time: <strong>~{test.turnaroundHours} hours</strong></span>
+                    <span>Turnaround Time: <strong>{test.turnaroundHours === 0 ? '30 min' : `~${test.turnaroundHours} hours`}</strong></span>
                   </p>
                   {test.sampleType && (
                     <p>🧪 Sample Required: <strong>{test.sampleType}</strong></p>
@@ -166,7 +185,8 @@ export const DiagnosticsPage = () => {
                 </a>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
