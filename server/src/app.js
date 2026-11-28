@@ -41,8 +41,12 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow non-browser requests (Postman, curl, internal server, WhatsApp webhook)
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow non-browser requests, explicit allow-list, or Vercel preview/production domains
+    if (
+      !origin ||
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
+    ) {
       return callback(null, true);
     }
     return callback(new Error(`CORS blocked request from origin: ${origin}`));
